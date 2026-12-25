@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SWIFT — MiniNet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">S</span><div><strong>SWIFT</strong><small>Selective Compute Intelligence</small></div></div>
+    <span class="status"><i></i> MININET LOCAL MODE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SCA · SLA · HASH</p>
+      <h1>Your information.<br><span>Under your control.</span></h1>
+      <p class="intro">Search and organise a small, curated knowledge space. This first prototype works in your browser and does not need a terminal.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head"><div><p class="eyebrow">HASH COMMAND LINE</p><h2>Ask SWIFT</h2></div><span class="local-tag">● Offline-ready demo</span></div>
+      <div class="command-row">
+        <span class="prompt">HASH &gt;</span>
+        <input id="command" autocomplete="off" placeholder='Try: Search("solar energy")' aria-label="Enter a HASH command">
+        <button id="run">Run</button>
+      </div>
+      <div class="examples">
+        <button class="example" data-command='Search("solar energy")'>Search example</button>
+        <button class="example" data-command='Arrange(results).ascending("title")'>Arrange results</button>
+        <button class="example" data-command='Extract(results).facts()'>Extract facts</button>
+      </div>
+      <div class="result-head"><h3>Output</h3><span id="route">SCA: waiting</span></div>
+      <div id="output" class="output" aria-live="polite"><p class="muted">Your results will appear here. Start with a command above.</p></div>
+    </section>
+
+    <section class="grid">
+      <article class="info-card"><span class="card-icon">01</span><h3>MiniNet</h3><p>A compact local knowledge collection. Search works without sending your query to a server.</p></article>
+      <article class="info-card"><span class="card-icon">02</span><h3>SCA</h3><p>Simple tasks use direct code instead of calling a large AI model. The route is shown with each result.</p></article>
+      <article class="info-card"><span class="card-icon">03</span><h3>SLA feedback</h3><p>Submit feedback to test the learning workflow. This demo stores feedback only in this browser.</p></article>
+    </section>
+
+    <section class="feedback">
+      <div><p class="eyebrow">SELECTIVE LEARNING ARCHITECTURE</p><h2>Improve a result</h2><p class="muted">Tell us what was missing or incorrect. Do not enter private information.</p></div>
+      <div class="feedback-row"><input id="feedback" placeholder="Write a correction or suggestion"><button id="send-feedback">Submit feedback</button></div>
+      <p id="feedback-status" class="muted" aria-live="polite"></p>
+    </section>
+
+    <footer>SWIFT prototype · HASH command interface · MiniNet sample dataset</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
