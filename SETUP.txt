@@ -1,0 +1,34 @@
+SWIFT v0.4 — WIDER WEB SEARCH
+
+Files:
+- index.html
+- style.css
+- app.js
+- api/search.js
+
+Upload all four items/folders to the ROOT of your GitHub repository.
+Keep api/search.js inside a folder named api.
+
+API KEY SETUP (required for online web search):
+1. A parent/guardian can help review and set up the search-provider account if required by its terms.
+2. Create a Tavily API key from https://app.tavily.com/
+3. In Vercel, open your SWIFT project.
+4. Open Settings -> Environment Variables.
+5. Add:
+   Name: TAVILY_API_KEY
+   Value: your private Tavily key
+6. Save, then open Deployments and redeploy the latest deployment.
+
+SECURITY:
+- Never put the API key in app.js, index.html, GitHub, screenshots, or public messages.
+- Do not send the key to anyone, including ChatGPT.
+- The key is read only by the Vercel serverless function.
+- Do not add billing or payment details without a parent/guardian reviewing it.
+
+COMMANDS:
+Search("gold").online()
+Search("gold").offline()
+Knowledge.add(results)
+
+Online search uses a third-party web index and returns public indexed results.
+It cannot search every page on the internet, including private, blocked or unindexed pages.

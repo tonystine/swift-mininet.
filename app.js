@@ -10,6 +10,44 @@ let lastResults=[];
 const $=s=>document.querySelector(s);
 const output=$("#output"), route=$("#route"), commandInput=$("#command");
 
+const MININET_KEY="swift-mininet-imports-v1";
+function getImportedKnowledge(){try{return JSON.parse(localStorage.getItem(MININET_KEY)||"[]");}catch{return [];}}
+function getAllKnowledge(){return [...knowledge,...getImportedKnowledge()];}
+async function searchOnline(query){
+  route.textContent="SCA: multi-source web search";
+  output.textContent="Searching the wider web…";
+  try{
+    const response=await fetch("/api/search",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({query})
+    });
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||"Web search failed.");
+    lastResults=(data.results||[]).map((item,index)=>({
+      id:"WEB"+index,
+      title:item.title,
+      category:"Web search result",
+      source:new URL(item.url).hostname,
+      facts:[item.content],
+      text:item.content,
+      url:item.url,
+      published_date:item.published_date
+    }));
+    output.replaceChildren();
+    if(data.answer){
+      const answer=document.createElement("p");
+      answer.textContent=data.answer;
+      output.append(answer);
+    }
+    show(lastResults,`Found ${lastResults.length} public web result(s). Results are from a web search index, not every page on the internet. Check original sources before relying on claims. Use Knowledge.add(results) to save these summaries in this browser's MiniNet.`);
+    if(!lastResults.length)output.textContent="No results found. Try a different search phrase.";
+  }catch(error){
+    output.textContent=(error.message||"Online search failed.")+" If this is the first setup, check the Vercel API key configuration.";
+    route.textContent="SCA: web search unavailable";
+  }
+}
+
 function show(items,note=""){
   output.replaceChildren();
   if(!items.length){output.textContent="No matching records found in local MiniNet.";return;}
@@ -18,7 +56,9 @@ function show(items,note=""){
     const t=document.createElement("strong");t.textContent=item.title;
     const m=document.createElement("small");m.textContent=`${item.id} · ${item.category} · ${item.source}`;
     const p=document.createElement("p");p.textContent=item.text;
-    d.append(t,m,p);output.append(d);
+    d.append(t,m,p);
+    if(item.url){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open source";a.className="source-link";d.append(a);}
+    output.append(d);
   });
   if(note){const p=document.createElement("p");p.className="muted";p.textContent=note;output.append(p);}
 }
@@ -118,10 +158,19 @@ async function lookupWord(raw){
     else $("#word-result").textContent=err.message||"Could not reach the dictionary. Check your connection.";
   }
 }
-function runCommand(raw){
+async function runCommand(raw){
   const command=raw.trim();if(!command)return;
-  let m=command.match(/^Search\(["'](.+?)["']\)(?:\.offline\(\))?$/i);
-  if(m){const q=m[1].toLowerCase();lastResults=knowledge.filter(x=>(x.title+" "+x.category+" "+x.text).toLowerCase().includes(q));route.textContent="SCA: local keyword retrieval";show(lastResults,`Retrieved ${lastResults.length} record(s) from local MiniNet. No network request was made.`);return;}
+  let m=command.match(/^Search\(["'](.+?)["']\)\.online\(\)$/i);
+  if(m){await searchOnline(m[1]);return;}
+  m=command.match(/^Search\(["'](.+?)["']\)(?:\.offline\(\))?$/i);
+  if(m){const q=m[1].toLowerCase();lastResults=getAllKnowledge().filter(x=>(x.title+" "+x.category+" "+x.text).toLowerCase().includes(q));route.textContent="SCA: local keyword retrieval";show(lastResults,`Retrieved ${lastResults.length} record(s) from this browser's MiniNet. No network request was made.`);return;}
+  if(/^Knowledge\.add\(results\)$/i.test(command)){
+    if(!lastResults.length){route.textContent="SCA: MiniNet import";output.textContent="There are no current results to save. Run an online search first.";return;}
+    const imported=getImportedKnowledge();const known=new Set(imported.map(x=>x.id));
+    const fresh=lastResults.filter(x=>!known.has(x.id)).map(x=>({...x,category:x.category||"Imported",source:x.source||"Imported source"}));
+    localStorage.setItem(MININET_KEY,JSON.stringify([...imported,...fresh]));
+    route.textContent="SCA: MiniNet storage";output.textContent=`Saved ${fresh.length} new result(s) to this browser's MiniNet. They are available to offline searches on this device.`;return;
+  }
   if(/^Arrange\(results\)\.ascending\(["']title["']\)$/i.test(command)){lastResults=[...lastResults].sort((a,b)=>a.title.localeCompare(b.title));route.textContent="SCA: deterministic sorting";show(lastResults,"Sorted alphabetically by title.");return;}
   if(/^Extract\(results\)\.facts\(\)$/i.test(command)){
     route.textContent="SCA: direct fact extraction";output.replaceChildren();
@@ -133,8 +182,8 @@ function runCommand(raw){
   if(m){$("#word-input").value=m[1];lookupWord(m[1]);return;}
   m=command.match(/^Calculate\(["'](.+?)["']\)$/i);
   if(m){$("#calc-input").value=m[1];calculateUI(m[1]);return;}
-  if(/^Skills\.list\(\)$/i.test(command)){route.textContent="SCA: capability registry";output.textContent="Active: Search · Arrange · Extract · Dictionary lookup/cache · Offline calculator · Feedback.";return;}
-  route.textContent="SCA: command not recognised";output.textContent='Try Search("solar energy"), Dictionary("algorithm"), Calculate("12*(8+2)"), Arrange(results).ascending("title"), or Extract(results).facts().';
+  if(/^Skills\.list\(\)$/i.test(command)){route.textContent="SCA: capability registry";output.textContent="Active: offline search · online Wikipedia search · MiniNet import · Arrange · Extract · Dictionary lookup/cache · Offline calculator · Feedback.";return;}
+  route.textContent="SCA: command not recognised";output.textContent='Try Search("gold").online(), Search("solar energy").offline(), Knowledge.add(results), Dictionary("algorithm"), or Calculate("12*(8+2)").';
 }
 $("#run").addEventListener("click",()=>runCommand(commandInput.value));
 commandInput.addEventListener("keydown",e=>{if(e.key==="Enter")runCommand(commandInput.value);});

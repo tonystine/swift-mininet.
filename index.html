@@ -16,7 +16,7 @@
     <section class="hero">
       <p class="eyebrow">SCA · SLA · HASH</p>
       <h1>Your information.<br><span>Under your control.</span></h1>
-      <p class="intro">Search a curated knowledge space, look up English words and calculate — with local-first tools.</p>
+      <p class="intro">Search MiniNet offline or the wider public web online, look up English words and calculate — with local-first tools.</p>
     </section>
 
     <section class="workspace">
@@ -27,7 +27,9 @@
         <button id="run">Run</button>
       </div>
       <div class="examples">
-        <button class="example" data-command='Search("solar energy")'>Search</button>
+        <button class="example" data-command='Search("solar energy").offline()'>Offline search</button>
+        <button class="example" data-command='Search("gold").online()'>Web search</button>
+        <button class="example" data-command='Knowledge.add(results)'>Save results</button>
         <button class="example" data-command='Arrange(results).ascending("title")'>Arrange</button>
         <button class="example" data-command='Extract(results).facts()'>Extract facts</button>
         <button class="example" data-command='Dictionary("algorithm")'>Dictionary</button>
@@ -65,7 +67,7 @@
       <div class="feedback-row"><input id="feedback" placeholder="Write a correction or suggestion"><button id="send-feedback">Submit feedback</button></div>
       <p id="feedback-status" class="muted" aria-live="polite"></p>
     </section>
-    <footer>SWIFT v0.2 · HASH · MiniNet · Dictionary cache · Offline calculator</footer>
+    <footer>SWIFT v0.4 · HASH · MiniNet · Wider web search · Dictionary · Calculator</footer>
   </main>
   <script src="app.js"></script>
 </body>
