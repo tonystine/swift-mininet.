@@ -10,36 +10,54 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="mark">S</span><div><strong>SWIFT</strong><small>Selective Compute Intelligence</small></div></div>
-    <span class="status"><i></i> MININET LOCAL MODE</span>
+    <span class="status"><i></i> MININET · v0.2</span>
   </header>
-
   <main>
     <section class="hero">
       <p class="eyebrow">SCA · SLA · HASH</p>
       <h1>Your information.<br><span>Under your control.</span></h1>
-      <p class="intro">Search and organise a small, curated knowledge space. This first prototype works in your browser and does not need a terminal.</p>
+      <p class="intro">Search a curated knowledge space, look up English words and calculate — with local-first tools.</p>
     </section>
 
     <section class="workspace">
-      <div class="section-head"><div><p class="eyebrow">HASH COMMAND LINE</p><h2>Ask SWIFT</h2></div><span class="local-tag">● Offline-ready demo</span></div>
+      <div class="section-head"><div><p class="eyebrow">HASH COMMAND LINE</p><h2>Ask SWIFT</h2></div><span class="local-tag">● Local MiniNet search</span></div>
       <div class="command-row">
         <span class="prompt">HASH &gt;</span>
-        <input id="command" autocomplete="off" placeholder='Try: Search("solar energy")' aria-label="Enter a HASH command">
+        <input id="command" autocomplete="off" placeholder='Search("solar energy")' aria-label="Enter a HASH command">
         <button id="run">Run</button>
       </div>
       <div class="examples">
-        <button class="example" data-command='Search("solar energy")'>Search example</button>
-        <button class="example" data-command='Arrange(results).ascending("title")'>Arrange results</button>
+        <button class="example" data-command='Search("solar energy")'>Search</button>
+        <button class="example" data-command='Arrange(results).ascending("title")'>Arrange</button>
         <button class="example" data-command='Extract(results).facts()'>Extract facts</button>
+        <button class="example" data-command='Dictionary("algorithm")'>Dictionary</button>
+        <button class="example" data-command='Calculate("12*(8+2)")'>Calculate</button>
       </div>
       <div class="result-head"><h3>Output</h3><span id="route">SCA: waiting</span></div>
-      <div id="output" class="output" aria-live="polite"><p class="muted">Your results will appear here. Start with a command above.</p></div>
+      <div id="output" class="output" aria-live="polite"><p class="muted">Try a HASH command above.</p></div>
+    </section>
+
+    <section class="tools-grid">
+      <article class="tool-card">
+        <div class="tool-heading"><span class="tool-symbol">Aa</span><div><p class="eyebrow">WORD KNOWLEDGE</p><h2>English Dictionary</h2></div></div>
+        <p class="muted">Look up definitions, pronunciation and examples. Looked-up entries are saved in this browser for later offline access.</p>
+        <div class="tool-input"><input id="word-input" placeholder="Enter an English word" aria-label="Word to look up"><button id="lookup-word">Look up</button></div>
+        <div id="word-result" class="tool-result" aria-live="polite"><span class="muted">No word selected yet.</span></div>
+        <p class="tiny">Dictionary source: Free Dictionary API. First-time lookups require internet; cached entries can be viewed offline. This is not yet a complete offline dictionary.</p>
+      </article>
+      <article class="tool-card">
+        <div class="tool-heading"><span class="tool-symbol">±</span><div><p class="eyebrow">SELECTIVE COMPUTE</p><h2>Calculator</h2></div></div>
+        <p class="muted">An offline calculator for arithmetic expressions. Supports brackets, decimals, powers and percentages.</p>
+        <div class="tool-input"><input id="calc-input" inputmode="decimal" placeholder="Example: (12 + 8) * 3" aria-label="Calculation"><button id="calculate">Calculate</button></div>
+        <div id="calc-result" class="tool-result calc-answer" aria-live="polite">Ready.</div>
+        <p class="tiny">Runs locally in your browser. No external AI or network request is needed.</p>
+      </article>
     </section>
 
     <section class="grid">
-      <article class="info-card"><span class="card-icon">01</span><h3>MiniNet</h3><p>A compact local knowledge collection. Search works without sending your query to a server.</p></article>
-      <article class="info-card"><span class="card-icon">02</span><h3>SCA</h3><p>Simple tasks use direct code instead of calling a large AI model. The route is shown with each result.</p></article>
-      <article class="info-card"><span class="card-icon">03</span><h3>SLA feedback</h3><p>Submit feedback to test the learning workflow. This demo stores feedback only in this browser.</p></article>
+      <article class="info-card"><span class="card-icon">01</span><h3>MiniNet</h3><p>A compact local knowledge collection with offline keyword search.</p></article>
+      <article class="info-card"><span class="card-icon">02</span><h3>SCA</h3><p>Deterministic tasks use direct code instead of an AI model.</p></article>
+      <article class="info-card"><span class="card-icon">03</span><h3>SLA feedback</h3><p>Feedback is saved locally for later review; it does not train SWIFT yet.</p></article>
     </section>
 
     <section class="feedback">
@@ -47,8 +65,7 @@
       <div class="feedback-row"><input id="feedback" placeholder="Write a correction or suggestion"><button id="send-feedback">Submit feedback</button></div>
       <p id="feedback-status" class="muted" aria-live="polite"></p>
     </section>
-
-    <footer>SWIFT prototype · HASH command interface · MiniNet sample dataset</footer>
+    <footer>SWIFT v0.2 · HASH · MiniNet · Dictionary cache · Offline calculator</footer>
   </main>
   <script src="app.js"></script>
 </body>
